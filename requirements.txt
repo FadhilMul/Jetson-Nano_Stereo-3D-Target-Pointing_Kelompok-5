@@ -1,0 +1,8 @@
+# Python dependencies untuk Proyek UAS AI for Robotics (Jetson Nano JetPack 4.6 / L4T R32.7.6)
+numpy==1.19.4
+pyserial>=3.4
+
+# Catatan: paket berikut menggunakan instalasi sistem JetPack / L4T (jangan di-overwrite via pip):
+# - opencv-python (OpenCV 4.1.1 with GStreamer & Argus)
+# - tensorrt (8.2.1.9)
+# - pycuda

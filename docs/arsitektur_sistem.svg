@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Arsitektur Sistem — Stereo 3D Target Pointing (Jetson Nano + Arduino)</text>
+
+  <!-- Jetson Nano Container -->
+  <rect x="200" y="54" width="665" height="205" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="215" y="76" font-size="13" font-weight="700" fill="#1d4ed8">NVIDIA Jetson Nano (Python 3.6 + TensorRT FP16 + OpenCV StereoSGBM)</text>
+
+  <!-- Step 1: Stereo Camera -->
+  <rect x="24" y="105" width="142" height="82" rx="10" fill="#1e293b" stroke="#0f172a"/>
+  <text x="95" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Stereo Camera</text>
+  <text x="95" y="155" text-anchor="middle" font-size="11" fill="#cbd5e1">Dual IMX219-83</text>
+  <text x="95" y="172" text-anchor="middle" font-size="11" fill="#38bdf8">B = 6.017 cm (Diam)</text>
+
+  <!-- Step 2: Rectification & YOLO -->
+  <rect x="218" y="98" width="150" height="88" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="293" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Rectify &amp; Detect</text>
+  <text x="293" y="143" text-anchor="middle" font-size="11" fill="#334155">CV_16SC2 Rectify</text>
+  <text x="293" y="159" text-anchor="middle" font-size="11" fill="#334155">YOLOv5s TensorRT</text>
+  <text x="293" y="175" text-anchor="middle" font-size="10.5" fill="#0284c7">bottle / mouse / phone</text>
+
+  <!-- Step 3: Stereo Depth & 3D -->
+  <rect x="394" y="98" width="150" height="88" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="469" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#155e75">2. Depth &amp; 3D</text>
+  <text x="469" y="143" text-anchor="middle" font-size="11" fill="#334155">ROI StereoSGBM</text>
+  <text x="469" y="159" text-anchor="middle" font-size="11" fill="#334155">Z = f · B / d</text>
+  <text x="469" y="175" text-anchor="middle" font-size="10.5" fill="#0e7490">Koordinat (Xc, Yc, Zc)</text>
+
+  <!-- Step 4: Transform -->
+  <rect x="570" y="98" width="142" height="88" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="641" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">3. Transformasi</text>
+  <text x="641" y="143" text-anchor="middle" font-size="11" fill="#334155">Kompensasi Offset</text>
+  <text x="641" y="159" text-anchor="middle" font-size="11" fill="#334155">(ΔX, ΔY, ΔZ)</text>
+  <text x="641" y="175" text-anchor="middle" font-size="10.5" fill="#6d28d9">Pan &amp; Tilt (deg)</text>
+
+  <!-- Step 5: Safety & Serial -->
+  <rect x="736" y="98" width="114" height="88" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="793" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">4. Validasi</text>
+  <text x="793" y="143" text-anchor="middle" font-size="11" fill="#334155">Smoothing</text>
+  <text x="793" y="159" text-anchor="middle" font-size="11" fill="#334155">USB Serial</text>
+  <text x="793" y="175" text-anchor="middle" font-size="10.5" fill="#047857">115200 bps</text>
+
+  <!-- Safe State Box -->
+  <rect x="350" y="206" width="500" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="600" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">SAFE STATE: Target hilang / depth tidak valid → kirim "SAFE" (Servo diam, Laser OFF)</text>
+
+  <!-- Step 6: Arduino + Pan-Tilt + Laser -->
+  <rect x="900" y="88" width="194" height="114" rx="10" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+  <text x="997" y="116" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Arduino + Pan-Tilt</text>
+  <text x="997" y="138" text-anchor="middle" font-size="11.5" fill="#ccfbf1">D9: Servo SG90 PAN</text>
+  <text x="997" y="156" text-anchor="middle" font-size="11.5" fill="#ccfbf1">D10: Servo SG90 TILT</text>
+  <text x="997" y="174" text-anchor="middle" font-size="11.5" fill="#fde047">D7: Laser 650 nm (Pointer)</text>
+  <text x="997" y="191" text-anchor="middle" font-size="10.5" fill="#99f6e4">Watchdog 1.5s Auto-OFF</text>
+
+  <!-- HUD / Logger -->
+  <rect x="218" y="278" width="646" height="42" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="541" y="304" text-anchor="middle" font-size="12" fill="#334155">HUD Dual-Camera (Left|Right) • Toggle STEREO / MONOCULAR (m) • Disparity Map (d) • CSV Logger (l) • Screenshot (s)</text>
+
+  <!-- Arrows -->
+  <line x1="166" y1="146" x2="215" y2="146" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="190" y="137" text-anchor="middle" font-size="10" fill="#475569">CSI ×2</text>
+
+  <line x1="368" y1="142" x2="391" y2="142" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="544" y1="142" x2="567" y2="142" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="712" y1="142" x2="733" y2="142" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="850" y1="142" x2="897" y2="142" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="874" y="132" text-anchor="middle" font-size="10" fill="#475569">USB</text>
+
+  <line x1="793" y1="186" x2="793" y2="203" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+</svg>

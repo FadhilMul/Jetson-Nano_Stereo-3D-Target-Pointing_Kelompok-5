@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Diagram Wiring — Jetson Nano + Arduino + 2× SG90 Pan-Tilt + Laser 650 nm</text>
+
+  <!-- Jetson Nano -->
+  <rect x="30" y="90" width="210" height="200" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="135" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">NVIDIA Jetson Nano</text>
+  <text x="135" y="144" text-anchor="middle" font-size="11.5" fill="#94a3b8">Dual IMX219-83 (CSI-0 &amp; CSI-1)</text>
+  <rect x="155" y="175" width="75" height="32" rx="5" fill="#334155" stroke="#64748b"/>
+  <text x="192" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">USB Port</text>
+  <text x="135" y="268" text-anchor="middle" font-size="11" fill="#cbd5e1">Adaptor 5V 4A</text>
+
+  <!-- Arduino -->
+  <rect x="340" y="80" width="220" height="240" rx="10" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+  <text x="450" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Arduino Uno / Nano</text>
+  <rect x="346" y="175" width="54" height="32" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="373" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">USB</text>
+
+  <!-- Arduino Pins -->
+  <rect x="492" y="128" width="60" height="24" rx="4" fill="#134e4a"/><text x="522" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#fde047">D9</text>
+  <rect x="492" y="164" width="60" height="24" rx="4" fill="#134e4a"/><text x="522" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#fde047">D10</text>
+  <rect x="492" y="200" width="60" height="24" rx="4" fill="#134e4a"/><text x="522" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#fca5a5">D7</text>
+  <rect x="492" y="242" width="60" height="24" rx="4" fill="#991b1b"/><text x="522" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5V</text>
+  <rect x="492" y="276" width="60" height="24" rx="4" fill="#0f172a"/><text x="522" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">GND</text>
+
+  <!-- USB Cable Jetson -> Arduino -->
+  <line x1="230" y1="191" x2="346" y2="191" stroke="#0284c7" stroke-width="5"/>
+  <text x="288" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">USB Serial</text>
+  <text x="288" y="212" text-anchor="middle" font-size="10.5" fill="#475569">/dev/ttyUSB0</text>
+
+  <!-- Servo PAN -->
+  <rect x="700" y="70" width="225" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="812" y="95" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Servo SG90 — PAN</text>
+  <text x="812" y="114" text-anchor="middle" font-size="11" fill="#1e40af">Signal: Oranye | VCC: Merah | GND: Cokelat</text>
+  <text x="812" y="131" text-anchor="middle" font-size="10.5" fill="#334155">Poros vertikal (kiri–kanan)</text>
+
+  <!-- Servo TILT -->
+  <rect x="700" y="160" width="225" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="812" y="185" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Servo SG90 — TILT</text>
+  <text x="812" y="204" text-anchor="middle" font-size="11" fill="#1e40af">Signal: Oranye | VCC: Merah | GND: Cokelat</text>
+  <text x="812" y="221" text-anchor="middle" font-size="10.5" fill="#334155">Poros horizontal (atas–bawah)</text>
+
+  <!-- Laser -->
+  <rect x="700" y="250" width="225" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="812" y="275" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">Laser Diode 650 nm</text>
+  <text x="812" y="294" text-anchor="middle" font-size="11" fill="#b45309">Merah (+) → D7 | Biru (−) → GND</text>
+  <text x="812" y="311" text-anchor="middle" font-size="10.5" fill="#78350f">(+ resistor 68–100 Ω jika versi 3V)</text>
+
+  <!-- Signal Wires -->
+  <polyline points="552,140 615,140 615,98 700,98" fill="none" stroke="#f97316" stroke-width="2.5"/>
+  <polyline points="552,176 630,176 630,188 700,188" fill="none" stroke="#f97316" stroke-width="2.5"/>
+  <polyline points="552,212 615,212 615,278 700,278" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+
+  <!-- 5V Power Bus -->
+  <polyline points="552,254 652,254 652,114 700,114" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <line x1="652" y1="204" x2="700" y2="204" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <!-- GND Bus -->
+  <polyline points="552,288 672,288 672,128 700,128" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="672" y1="218" x2="700" y2="218" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="550" y1="288" x2="700" y2="288" stroke="#1e293b" stroke-width="2.2"/>
+
+  <!-- Footer Note -->
+  <rect x="20" y="342" width="920" height="40" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="480" y="366" text-anchor="middle" font-size="11.5" fill="#9a3412">Catatan Daya: Jika Arduino sempat reset saat 2 servo bergerak bersamaan, sambungkan VCC (merah) servo ke Power 5V eksternal (≥ 2A) dan satukan GND-nya ke pin GND Arduino.</text>
+</svg>
