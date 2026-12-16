@@ -1,4 +1,4 @@
-# Proyek UAS AI for Robotics — Sistem Target Pointing 3D Otomatis Berbasis Stereo Vision, Jetson Nano, dan Pan-Tilt Arduino
+# Proyek UAS AI for Robotics - Sistem Target Pointing 3D Otomatis Berbasis Stereo Vision, Jetson Nano, dan Pan-Tilt Arduino
 
 Sistem robotika otomatis untuk mendeteksi 3 target sehari-hari (**`bottle`**, **`mouse`**, **`phone`**), mengestimasi posisi 3D $(X, Y, Z)$ menggunakan **Dual IMX219-83 Stereo Camera** pada **NVIDIA Jetson Nano**, lalu mengarahkan **laser pointer 650 nm** secara otomatis menggunakan mekanisme **pan-tilt 2-axis (2× servo SG90)** yang dikendalikan oleh **Arduino via USB Serial**.
 
